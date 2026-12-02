@@ -189,6 +189,44 @@ Linux 命令速查表
 **`netstat -pnltu`** | 显示所有活动监听端口
 <!--rehype:className=style-list-->
 
+### 防火墙
+<!--rehype:wrap-class=row-span-3-->
+
+:--- | :---
+:--- | :---
+**`yum install -y firewalld`** | 安装 firewalld
+**`systemctl status firewalld`** | 查看 firewalld 服务状态
+**`systemctl start firewalld`** | 启动 firewalld 服务
+**`systemctl enable firewalld`** | 设置 firewalld 开机自启
+**`firewall-cmd --state`** | 查看防火墙是否运行
+**`firewall-cmd --list-all`** | 查看当前区域的所有配置和规则
+**`firewall-cmd --list-all-zones`** | 查看所有区域的所有规则
+**`firewall-cmd --get-zones`** | 查看所有可用的防火墙区域
+**`firewall-cmd --get-active-zones`** | 查看当前激活的区域
+**`firewall-cmd --get-default-zone`** | 查看默认区域
+**`firewall-cmd --set-default-zone=public`** | 设置默认区域
+**`firewall-cmd --zone=public --list-ports`** | 查看 public 区域已放行的端口
+**`firewall-cmd --zone=public --list-services`** | 查看 public 区域已放行的服务
+**`firewall-cmd --zone=public --add-port=8080/tcp --permanent`** | 永久放行 8080/tcp 端口
+**`firewall-cmd --zone=public --add-port=9000-9999/tcp --permanent`** | 永久放行端口范围
+**`firewall-cmd --zone=public --remove-port=8080/tcp --permanent`** | 取消永久放行 8080/tcp 端口
+**`firewall-cmd --zone=public --add-service=http --permanent`** | 永久放行 http 服务
+**`firewall-cmd --zone=public --remove-service=http --permanent`** | 取消永久放行 http 服务
+**`firewall-cmd --zone=public --add-rich-rule='rule family="ipv4" source address="192.168.1.0/24" accept'`** | 允许指定网段访问
+**`firewall-cmd --zone=public --list-rich-rules`** | 查看该区域的富规则
+**`firewall-cmd --zone=public --add-interface=eth0 --permanent`** | 将网卡分配到指定区域
+**`firewall-cmd --zone=public --remove-interface=eth0 --permanent`** | 移除网卡的区域分配
+**`firewall-cmd --permanent --add-forward-port=port=80:proto=tcp:toport=8080`** | 端口转发：外部 80 转到本机 8080
+**`firewall-cmd --permanent --zone=external --add-masquerade`** | 对 external 区域开启 IP 伪装（NAT）
+**`firewall-cmd --direct --add-rule ipv4 filter INPUT 0 -s 192.168.1.0/24 -j ACCEPT`** | 直接模式添加规则
+**`firewall-cmd --runtime-to-permanent`** | 将当前运行时配置保存为永久配置
+**`firewall-cmd --reload`** | 重新加载配置，使永久规则生效
+**`firewall-cmd --complete-reload`** | 重新加载配置并断开所有连接
+**`firewall-cmd --get-config > backup.xml`** | 备份当前防火墙配置
+**`firewall-cmd --panic-on`** | 进入紧急模式，阻断除 DHCP/DNS 外的所有网络连接
+**`journalctl -u firewalld -f`** | 实时查看 firewalld 日志
+<!--rehype:className=style-list-->
+
 ### 文件传输
 
 :--- | :---
